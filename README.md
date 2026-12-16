@@ -127,6 +127,8 @@ The publish script updates the local `dist` application after verifying the buil
 - [Roadmap](ROADMAP.md)
 - [Contributing](CONTRIBUTING.md)
 - [Release checklist](docs/RELEASE_CHECKLIST.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
+- [Asset licensing and provenance](ASSET_LICENSES.md)
 
 ## License
 
