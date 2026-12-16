@@ -1,0 +1,45 @@
+# Release Checklist
+
+This checklist is for maintainers preparing a public source or binary release. Completing a checklist item requires evidence; a planned step is not a completed step.
+
+## 1. Ownership and licensing
+
+- [ ] Confirm the maintainer has the right to license all original source code.
+- [ ] Confirm the redistribution rights for every screenshot, icon, font, video, image sequence, and example project included in the repository or release.
+- [ ] Review the licenses and notice requirements of PySide6/Qt, OpenCV, NumPy, Pillow, PyInstaller, FFmpeg, and any other distributed component.
+- [ ] Add the selected project license only after the rights review is complete.
+- [ ] Add third-party notices for dependencies actually redistributed with the release.
+- [ ] Confirm that no private project snapshot, local media path, credential, or client asset is included.
+
+## 2. Source and tests
+
+- [ ] Review the diff against the previous release.
+- [ ] Run `python -m pytest -q` on the supported Windows/Python environment.
+- [ ] Run `python -m scripts.check_i18n`.
+- [ ] Run `python -m app.main --smoke-test`.
+- [ ] Review the historical `VALIDATION.md` entries and do not present them as tests of the new commit.
+- [ ] Verify all sample project references resolve. Optional video projects must not be described as self-contained when their MP4 files are absent.
+
+## 3. Package validation
+
+- [ ] Build into a new, empty candidate directory using `build.ps1 -DistPath <candidate>`.
+- [ ] Confirm the generated `release-validation.json` reports success.
+- [ ] Verify the packaged EXE SHA-256 matches the validation receipt.
+- [ ] Launch the packaged EXE and open the included sequence example.
+- [ ] Check that no user project, source media, cache, export, or settings directory is overwritten.
+- [ ] Inspect the package contents and include only assets with confirmed redistribution rights.
+
+## 4. GitHub Release
+
+- [ ] Update the project version and release notes.
+- [ ] Review the final source diff and CI results.
+- [ ] Create and verify the version tag.
+- [ ] Attach only the validated Windows package and required notices.
+- [ ] Publish the GitHub Release only after maintainer approval.
+
+## Current known release blockers
+
+- The repository does not yet contain a project `LICENSE`.
+- The provenance and redistribution rights of all screenshots and example assets have not been confirmed.
+- Several historical `.aivsprite` files reference MP4 source files that are intentionally absent from the repository.
+- No formal GitHub Release has been published.
