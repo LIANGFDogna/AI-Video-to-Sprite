@@ -28,7 +28,7 @@ These packages are used for development, testing, or packaging and are not decla
 | packaging | 26.3 | Apache-2.0 OR BSD-2-Clause | Test/build dependency. |
 | pluggy | 1.6.0 | MIT | Test dependency. |
 | Pygments | 2.21.0 | BSD-2-Clause | Test/development dependency. |
-| pyinstaller-hooks-contrib | 2026.7 | Apache-2.0 | PyInstaller build hooks. |
+| pyinstaller-hooks-contrib | 2026.7 | Apache-2.0 OR GPL-2.0 | PyInstaller build hooks; review the license choice and any included hook code for the actual distribution. |
 | altgraph | 0.17.5 | MIT | PyInstaller build dependency. |
 | pefile | 2024.8.26 | MIT | PyInstaller build dependency. |
 | pywin32-ctypes | 0.2.3 | BSD-3-Clause | PyInstaller build dependency. |
