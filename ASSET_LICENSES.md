@@ -8,7 +8,7 @@ The repository's MIT license applies only to original source-code files authored
 
 | Asset group | Examples | Current status |
 |---|---|---|
-| Application screenshots | `docs/*.png` | Provenance and permission to redistribute have not been independently recorded |
+| Application screenshots | `docs/*.png` | Provenance and permission to redistribute have not been independently recorded. `folder-picker.png`, `new-project.png`, and `sequence-import.png` visibly contain the local test path `E:\\AI Video to Sprite\\.test-output\\...`; sanitize before using them in a formal release package. These existing files are already present on the public `main` branch, so this candidate-branch note does not remove the copies already there. |
 | Example projects | `examples/*.aivsprite` | Project-file provenance and included content need review |
 | Sample image sequences | `examples/sequence_idle/` | Image authorship and redistribution permission need confirmation |
 | Icons and application artwork | App icons, logos, UI artwork | Review source and license before redistributing separately |
