@@ -60,4 +60,8 @@ Before publishing a frozen Windows package:
 - [Pillow 12.3.0 on PyPI](https://pypi.org/project/pillow/12.3.0/)
 - [PyInstaller 6.22.2 on PyPI](https://pypi.org/project/pyinstaller/6.22.2/)
 
+## Files included in a Windows binary package
+
+The Windows packaging script runs scripts/collect_third_party_licenses.py against the exact build environment. It copies license/copyright/notice files exposed by installed Python distributions into THIRD_PARTY_LICENSES/<package-version>/ and writes THIRD_PARTY_LICENSE_INVENTORY.md beside the application. Review that generated inventory and the actual PyInstaller bundle before distribution; collection does not replace legal review or any LGPL relinking/source obligations.
+
 License metadata is version-specific. Re-check the exact installed artifacts before each binary release.

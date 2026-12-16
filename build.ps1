@@ -30,6 +30,11 @@ try {
     $env:PYINSTALLER_CONFIG_DIR = $spriteOriginalConfig
 }
 Copy-Item -LiteralPath 'README.md','README.zh-CN.md','ARCHITECTURE.md','TASKS.md','VALIDATION.md','UI_AUDIT.md','LICENSE','ASSET_LICENSES.md','THIRD_PARTY_NOTICES.md' -Destination $spriteReleaseDirectory
+& '.\.venv\Scripts\python.exe' scripts/collect_third_party_licenses.py --destination $spriteReleaseDirectory
+if ($LASTEXITCODE -ne 0) { throw 'Collecting exact third-party license files failed.' }
+if (-not (Test-Path -LiteralPath (Join-Path $spriteReleaseDirectory 'THIRD_PARTY_LICENSE_INVENTORY.md'))) {
+    throw 'Missing generated third-party license inventory.'
+}
 if (Test-Path -LiteralPath 'examples\demo.aivsprite') {
     New-Item -ItemType Directory -Path $spriteExamples -Force | Out-Null
     Copy-Item -LiteralPath 'examples\demo.aivsprite' -Destination $spriteExamples

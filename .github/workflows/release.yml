@@ -1,0 +1,159 @@
+name: Publish Windows Release
+
+on:
+  push:
+    branches:
+      - "release/v0.4.0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-windows-v0.4.0
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Windows tests and source smoke checks
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+
+      - name: Install locked dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-lock.txt
+          python -m pip install --no-deps --no-build-isolation -e .
+
+      - name: Install FFmpeg for video fixture tests
+        shell: pwsh
+        run: |
+          choco install ffmpeg --no-progress --yes
+          ffmpeg -version
+          ffprobe -version
+
+      - name: Validate PowerShell script syntax
+        shell: pwsh
+        run: |
+          $files = @("setup.ps1", "build.ps1", "scripts/publish_release.ps1")
+          foreach ($file in $files) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $file), [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) {
+              $errors | Format-List
+              throw "PowerShell syntax errors in $file"
+            }
+          }
+
+      - name: Run Python tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+          PYTEST_QT_API: pyside6
+        run: python -m pytest -vv --durations=25 -ra
+
+      - name: Check translations
+        run: python -m scripts.check_i18n
+
+      - name: Smoke-test application startup
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m app.main --smoke-test
+
+  package:
+    name: Build and validate Windows executable
+    needs: test
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+
+      - name: Install locked dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-lock.txt
+          python -m pip install --no-deps --no-build-isolation -e .
+
+      - name: Install FFmpeg for packaged media checks
+        shell: pwsh
+        run: |
+          choco install ffmpeg --no-progress --yes
+          ffmpeg -version
+          ffprobe -version
+
+      - name: Build packaged application and run frozen acceptance checks
+        shell: pwsh
+        run: |
+          .\build.ps1 -DistPath release-candidate
+          $releaseDir = Join-Path $PWD "release-candidate\AI Video to Sprite"
+          $receipt = Get-Content -LiteralPath (Join-Path $releaseDir "release-validation.json") -Raw | ConvertFrom-Json
+          if ($receipt.status -ne "passed") { throw "Frozen validation receipt did not pass." }
+          if (-not (Test-Path -LiteralPath (Join-Path $releaseDir "THIRD_PARTY_LICENSE_INVENTORY.md"))) { throw "Third-party license inventory missing." }
+          if (-not (Get-ChildItem -LiteralPath (Join-Path $releaseDir "THIRD_PARTY_LICENSES") -Recurse -File)) { throw "No third-party license files were packaged." }
+          $zip = "AI-Video-to-Sprite-v0.4.0-windows-x64.zip"
+          Compress-Archive -Path $releaseDir -DestinationPath $zip -CompressionLevel Optimal
+          $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $zip" | Set-Content -LiteralPath "$zip.sha256" -Encoding ascii
+          Write-Host "Package SHA256: $hash"
+
+      - name: Upload validated Windows release assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-release-assets
+          path: |
+            AI-Video-to-Sprite-v0.4.0-windows-x64.zip
+            AI-Video-to-Sprite-v0.4.0-windows-x64.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    name: Publish GitHub Release
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out release notes
+        uses: actions/checkout@v7
+        with:
+          ref: release/v0.4.0
+
+      - name: Download validated package
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-release-assets
+          path: release-assets
+
+      - name: Create and verify public GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v0.4.0 >/dev/null 2>&1; then
+            echo "Release v0.4.0 already exists; refusing to overwrite it."
+            exit 1
+          fi
+          gh release create v0.4.0 \
+            release-assets/AI-Video-to-Sprite-v0.4.0-windows-x64.zip \
+            release-assets/AI-Video-to-Sprite-v0.4.0-windows-x64.zip.sha256 \
+            --title "AI Video to Sprite v0.4.0" \
+            --notes-file RELEASE_NOTES_v0.4.0.md \
+            --target release/v0.4.0 \
+            --latest
+          gh release view v0.4.0 --json url,isDraft,isPrerelease,assets

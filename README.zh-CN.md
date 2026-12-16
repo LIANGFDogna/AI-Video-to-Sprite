@@ -346,4 +346,4 @@ root_motion.json      # 可选世界运动参考：time、delta、cumulative、c
 
 ## 许可证
 
-本项目原创源代码采用 MIT License，详见 [LICENSE](LICENSE)。该授权仅适用于本项目原创源代码，不自动覆盖文档、界面截图、美术素材、字体、视频、示例图片序列、示例工程及其他非代码资产。除非某个文件或目录附有单独的授权说明，否则请勿将这些素材视为可自由再分发。第三方依赖及打包组件仍受各自许可证约束。详见 [ASSET_LICENSES.md](ASSET_LICENSES.md)。
+本项目原创源代码采用 MIT License，详见 [LICENSE](LICENSE)。项目原创截图、文档视觉素材、示例工程及示例图片序列另行采用 CC BY 4.0 国际许可，允许署名后分享和改编，详见 [ASSET_LICENSES.md](ASSET_LICENSES.md)。第三方依赖及打包组件仍受各自许可证和声明约束。
