@@ -40,6 +40,13 @@ jobs:
           python -m pip install -r requirements-lock.txt
           python -m pip install --no-deps --no-build-isolation -e .
 
+      - name: Install FFmpeg for video fixture tests
+        shell: pwsh
+        run: |
+          choco install ffmpeg --no-progress --yes
+          ffmpeg -version
+          ffprobe -version
+
       - name: Validate PowerShell script syntax
         shell: pwsh
         run: |
@@ -57,7 +64,8 @@ jobs:
       - name: Run Python tests
         env:
           QT_QPA_PLATFORM: offscreen
-        run: python -m pytest -q
+          PYTEST_QT_API: pyside6
+        run: python -m pytest -vv --durations=25 -ra
 
       - name: Check translations
         run: python -m scripts.check_i18n
