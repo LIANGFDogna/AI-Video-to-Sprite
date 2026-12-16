@@ -5,11 +5,11 @@ This checklist is for maintainers preparing a public source or binary release. C
 ## 1. Ownership and licensing
 
 - [x] Maintainer confirmed authority to license the original project source code.
-- [ ] Confirm the redistribution rights for every screenshot, icon, font, video, image sequence, and example project included in the repository or release.
+- [x] Maintainer confirmed authorship and redistribution rights for the original screenshots, example projects, and sample image sequence; non-code assets are separately licensed under CC BY 4.0.
 - [ ] Review the licenses and notice requirements of PySide6/Qt, OpenCV, NumPy, Pillow, PyInstaller, FFmpeg, and any other distributed component.
 - [x] Add the MIT License for original project source-code files only.
 - [x] Add a versioned dependency-license inventory; full wheel notices and the final frozen-package inventory remain required before binary release.
-- [ ] Confirm that no private project snapshot, local media path, credential, or client asset is included.
+- [ ] Redact the machine-specific test path visible in three existing screenshots (`docs/folder-picker.png`, `docs/new-project.png`, `docs/sequence-import.png`) before the next screenshot refresh; no credential or client asset was identified in the reviewed asset list.
 - [ ] Redact local absolute paths visible in `docs/folder-picker.png`, `docs/new-project.png`, and `docs/sequence-import.png` before packaging or reusing them as release screenshots.
 
 ## 2. Source and tests
