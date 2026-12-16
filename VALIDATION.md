@@ -22,7 +22,7 @@ Character Reference 为角色级：`validate()` 强制「角色基准动画必�
 
 冻结 EXE 验收（候选 `release-v0.4-character-templates`）：启动、示例 preview（normalized / character profile / sequence）、workspace、keyed passthrough、project canvas、editor、Character Reference（1.25 / 1.5）、Path/UI（1.0 / 1.25 / 1.5）、Group（两进程）、**Character（两进程）** 全部 passed。Character 报告：`player_template_groups=39`、`character_reference_isolation=True`、`character_switch_without_processing=True`、`loose_group_moved_with_offsets=True`、`export_path_includes_character=True`、`restart_verified=True`。
 
-正式 dist：`E:\AI Video to Sprite\dist\AI Video to Sprite\AI Video to Sprite.exe`，修改时间 2026-09-16 16:05:13，大小 5,582,565 字节，SHA256 `27CE3181188FF08D10DFEAF1C52169B75FC5E2743007A03A8283C9AED8DEE75E`。使用该 dist EXE 复跑 Character（两进程）、Group（两进程）、keyed、normalized / sequence 旧工程与三个 DPI Path，全部 exit code 0；DPI 1.0 / 1.25 / 1.5 各 455 次控件观测。
+正式 dist：`dist/AI Video to Sprite/AI Video to Sprite.exe`，修改时间 2026-09-16 16:05:13，大小 5,582,565 字节，SHA256 `27CE3181188FF08D10DFEAF1C52169B75FC5E2743007A03A8283C9AED8DEE75E`。使用该 dist EXE 复跑 Character（两进程）、Group（两进程）、keyed、normalized / sequence 旧工程与三个 DPI Path，全部 exit code 0；DPI 1.0 / 1.25 / 1.5 各 455 次控件观测。
 
 构建标识 `20260916-character-templates`（v0.4.0）。Phase 2C 接口预留：`Character.template_id` / `template_version`、`Group.semantic_type`、`Group.alignment_review_required`、`TaskContext.character_id`。
 
@@ -36,7 +36,7 @@ Character Reference 为角色级：`validate()` 强制「角色基准动画必�
 
 冻结 EXE 验收（候选 `release-v0.4-group-workspace-final`）：启动、示例 preview（normalized / character profile / sequence）、workspace、keyed passthrough、project canvas、editor、Character Reference（1.25 / 1.5）、Path/UI（1.0 / 1.25 / 1.5，各 449 次控件观测，两进程）、Group Workspace（两进程）全部 passed。Group 报告：多视频共存、序列与已有 Sheet 共存、切换零重处理、后台结果归属、树路径导出 4 项资源，`group_status_ready` / `restart_verified` / `restart_status_ready` 均为 true。
 
-正式 dist：`E:\AI Video to Sprite\dist\AI Video to Sprite\AI Video to Sprite.exe`，修改时间 2026-09-16 15:32:34，大小 5,548,524 字节，SHA256 `E1FDC021803B1D8E25B1E0D8B787C1B208A94379A94DDAE32EBFFAF4B9D738FF`。使用该 dist EXE 复跑 Group（两轮）、keyed、normalized / sequence 旧工程、editor 与三个 DPI Path 验收，全部 exit code 0。
+正式 dist：`dist/AI Video to Sprite/AI Video to Sprite.exe`，修改时间 2026-09-16 15:32:34，大小 5,548,524 字节，SHA256 `E1FDC021803B1D8E25B1E0D8B787C1B208A94379A94DDAE32EBFFAF4B9D738FF`。使用该 dist EXE 复跑 Group（两轮）、keyed、normalized / sequence 旧工程、editor 与三个 DPI Path 验收，全部 exit code 0。
 
 构建标识 `20260916-group-workspace`（v0.4.0）。
 
@@ -64,7 +64,7 @@ UI审查计数：10个业务FileDialog调用、120个控件/Action构造或帮�
 
 ### 正式dist发布与实际启动（本轮完成）
 
-2026-09-16用户继续后确认旧程序已退出，执行scripts/publish_release.ps1成功。正式路径：`E:\AI Video to Sprite\dist\AI Video to Sprite\AI Video to Sprite.exe`。运行文件已备份到`E:\AI Video to Sprite\build\previous-runtime-0e4d4b64222b4b29a91af6034f0985dc`，既有工程、素材、cache和exports未删除。根目录启动bat继续指向正式dist。
+2026-09-16用户继续后确认旧程序已退出，执行scripts/publish_release.ps1成功。正式路径：`dist/AI Video to Sprite/AI Video to Sprite.exe`。运行文件已备份到`build/previous-runtime-0e4d4b64222b4b29a91af6034f0985dc`，既有工程、素材、cache和exports未删除。根目录启动bat继续指向正式dist。
 
 正式EXE文件修改时间：`2026-09-16T00:05:39`；发布完成记录：`2026-09-16T06:35:35+08:00`；SHA256 `B61D423A4507E2AC2D16FC5C3ECE3AB76620DD01CC5476DB43B96676F19CEEB8`，与候选成品一致。**实际从上述dist EXE启动**新建/视频A/序列B/导出C/工程D/另存/预览/对话框审查，并关闭再以独立进程重新验证路径恢复；100/125/150%全部通过。
 
@@ -99,7 +99,7 @@ UI审查计数：10个业务FileDialog调用、120个控件/Action构造或帮�
 
 候选程序：`release-v0.4-character-reference/AI Video to Sprite/AI Video to Sprite.exe`。
 
-**已发布到实际日常路径**：`E:\AI Video to Sprite\dist\AI Video to Sprite\AI Video to Sprite.exe`。用户确认保存关闭后，`scripts/publish_release.ps1 -SourceRoot release-v0.4-character-reference`成功更新并实际启动dist Smoke Test，exit code 0。日志 `build/publish-character-reference.log`；旧运行文件备份 `build/previous-runtime-90f7f9860e7749bda3e88d5b6b79b4e9`。用户工程、素材、缓存、已有示例和导出均保留。
+**已发布到实际日常路径**：`dist/AI Video to Sprite/AI Video to Sprite.exe`。用户确认保存关闭后，`scripts/publish_release.ps1 -SourceRoot release-v0.4-character-reference`成功更新并实际启动dist Smoke Test，exit code 0。日志 `build/publish-character-reference.log`；旧运行文件备份 `build/previous-runtime-90f7f9860e7749bda3e88d5b6b79b4e9`。用户工程、素材、缓存、已有示例和导出均保留。
 
 实际dist EXE文件时间：`2026-09-15T18:40:17`；SHA256与冻结验收候选完全一致。根目录 `Start AI Video to Sprite.bat`继续指向该dist EXE。
 
