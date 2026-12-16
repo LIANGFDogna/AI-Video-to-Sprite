@@ -1,6 +1,6 @@
 # License status
 
-<badge>Source code: MIT</badge>
+**Source code: MIT**
 
 The maintainer confirmed that they own or have authority to license the original project source code and approved the MIT License for those source-code files.
 
