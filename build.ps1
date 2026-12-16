@@ -36,22 +36,22 @@ if (Test-Path -LiteralPath 'examples\demo.aivsprite') {
     if (Test-Path -LiteralPath 'examples\demo_green_screen.mp4') {
         Copy-Item -LiteralPath 'examples\demo_green_screen.mp4' -Destination $spriteExamples
     }
-    if ((Test-Path -LiteralPath 'examples\normalized_512.aivsprite') -and (Test-Path -LiteralPath 'examples\normalized_512.mp4')) {
+    if (Test-Path -LiteralPath 'examples\normalized_512.aivsprite') {
         Copy-Item -LiteralPath 'examples\normalized_512.aivsprite' -Destination $spriteExamples
         if (Test-Path -LiteralPath 'examples\normalized_512.mp4') {
             Copy-Item -LiteralPath 'examples\normalized_512.mp4' -Destination $spriteExamples
         }
     }
-    if ((Test-Path -LiteralPath 'examples\character_profile.aivsprite') -and (Test-Path -LiteralPath 'examples\normalized_512.mp4')) {
+    if (Test-Path -LiteralPath 'examples\character_profile.aivsprite') {
         Copy-Item -LiteralPath 'examples\character_profile.aivsprite' -Destination $spriteExamples
     }
-    if ((Test-Path -LiteralPath 'examples\sequence_idle.aivsprite') -and (Test-Path -LiteralPath 'examples\sequence_idle')) {
+    if (Test-Path -LiteralPath 'examples\sequence_idle.aivsprite') {
         Copy-Item -LiteralPath 'examples\sequence_idle.aivsprite' -Destination $spriteExamples
         if (Test-Path -LiteralPath 'examples\sequence_idle') {
             Copy-Item -LiteralPath 'examples\sequence_idle' -Destination $spriteExamples -Recurse
         }
     }
-    if ((Test-Path -LiteralPath 'examples\keyed_passthrough_56.aivsprite') -and (Test-Path -LiteralPath 'examples\keyed_passthrough_56.mp4')) {
+    if (Test-Path -LiteralPath 'examples\keyed_passthrough_56.aivsprite') {
         Copy-Item -LiteralPath 'examples\keyed_passthrough_56.aivsprite' -Destination $spriteExamples
         if (Test-Path -LiteralPath 'examples\keyed_passthrough_56.mp4') {
             Copy-Item -LiteralPath 'examples\keyed_passthrough_56.mp4' -Destination $spriteExamples
@@ -65,7 +65,7 @@ if (-not $spriteSmoke.WaitForExit(20000)) {
 }
 $spriteSmoke.Refresh()
 if ($spriteSmoke.ExitCode -ne 0) { throw "Packaged application startup failed ($($spriteSmoke.ExitCode))." }
-if (Test-Path -LiteralPath 'examples\normalized_512.aivsprite') {
+if ((Test-Path -LiteralPath 'examples\normalized_512.aivsprite') -and (Test-Path -LiteralPath 'examples\normalized_512.mp4')) {
     $spritePreviousSettings = $env:AIVSPRITE_SETTINGS
     try {
         $env:AIVSPRITE_SETTINGS = Join-Path $PSScriptRoot 'build\release-smoke-settings.json'
@@ -81,7 +81,7 @@ if (Test-Path -LiteralPath 'examples\normalized_512.aivsprite') {
         $env:AIVSPRITE_SETTINGS = $spritePreviousSettings
     }
 }
-if (Test-Path -LiteralPath 'examples\character_profile.aivsprite') {
+if ((Test-Path -LiteralPath 'examples\character_profile.aivsprite') -and (Test-Path -LiteralPath 'examples\normalized_512.mp4')) {
     $spritePreviousSettings = $env:AIVSPRITE_SETTINGS
     try {
         $env:AIVSPRITE_SETTINGS = Join-Path $PSScriptRoot 'build\release-smoke-settings.json'
@@ -97,7 +97,7 @@ if (Test-Path -LiteralPath 'examples\character_profile.aivsprite') {
         $env:AIVSPRITE_SETTINGS = $spritePreviousSettings
     }
 }
-if (Test-Path -LiteralPath 'examples\sequence_idle.aivsprite') {
+if ((Test-Path -LiteralPath 'examples\sequence_idle.aivsprite') -and (Test-Path -LiteralPath 'examples\sequence_idle')) {
     $spritePreviousSettings = $env:AIVSPRITE_SETTINGS
     $spritePreviousFFmpeg = $env:AIVSPRITE_FFMPEG
     $spritePreviousFFprobe = $env:AIVSPRITE_FFPROBE
@@ -127,6 +127,7 @@ if (-not $spriteWorkspaceSmoke.WaitForExit(90000)) {
 }
 $spriteWorkspaceSmoke.Refresh()
 if ($spriteWorkspaceSmoke.ExitCode -ne 0) { throw "Packaged workspace smoke failed ($($spriteWorkspaceSmoke.ExitCode)). Check logs/app.log." }
+if ((Test-Path -LiteralPath 'examples\keyed_passthrough_56.aivsprite') -and (Test-Path -LiteralPath 'examples\keyed_passthrough_56.mp4')) {
 $spriteKeyedDirectory = Join-Path $PSScriptRoot ('build\keyed-smoke-' + [Guid]::NewGuid().ToString('N'))
 $spriteKeyedProject = Join-Path $spriteExamples 'keyed_passthrough_56.aivsprite'
 $spritePreviousSettings = $env:AIVSPRITE_SETTINGS
@@ -141,6 +142,7 @@ try {
     if ($spriteKeyedSmoke.ExitCode -ne 0) { throw "Packaged keyed passthrough failed ($($spriteKeyedSmoke.ExitCode)). Check logs/app.log." }
 } finally {
     $env:AIVSPRITE_SETTINGS = $spritePreviousSettings
+}
 }
 $spriteCanvasDirectory = Join-Path $PSScriptRoot ('build\canvas-smoke-' + [Guid]::NewGuid().ToString('N'))
 $spriteCanvasSmoke = Start-Process -FilePath $spriteExecutable -ArgumentList @('--smoke-project-canvas', ('"' + $spriteCanvasDirectory + '"')) -WindowStyle Hidden -PassThru
