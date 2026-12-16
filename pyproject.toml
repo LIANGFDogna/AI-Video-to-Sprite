@@ -10,7 +10,7 @@ requires-python = ">=3.12,<3.15"
 dependencies = ["PySide6>=6.7,<7", "opencv-python-headless>=4.10,<5", "numpy>=1.26,<3", "Pillow>=10.4,<13"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10", "pytest-qt>=4.5,<5", "pyinstaller>=6,<7"]
+dev = ["pytest>=8,<10", "pyinstaller>=6,<7"]
 
 [project.gui-scripts]
 ai-video-to-sprite = "app.main:main"
