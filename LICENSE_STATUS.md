@@ -1,14 +1,17 @@
 # License status
 
-No project license has been selected or granted in this repository yet.
+<badge>Source code: MIT</badge>
 
-Do not infer permission to use, modify, redistribute, or commercially exploit the source code or bundled assets from the repository's public visibility alone.
+The maintainer confirmed that they own or have authority to license the original project source code and approved the MIT License for those source-code files.
 
-Before adding a `LICENSE` file, the maintainer must confirm:
+- `LICENSE` contains the MIT grant for original source-code files authored for AI Video to Sprite.
+- Documentation, screenshots, artwork, fonts, videos, sample image sequences, example project/media files, and other non-code assets are explicitly outside that grant unless a separate notice says otherwise.
+- Third-party dependencies and bundled components remain subject to their own licenses and notice requirements.
 
-1. They own or have authority to license every original source file.
-2. All bundled screenshots, icons, fonts, videos, image sequences, and example projects are original or have compatible redistribution permissions.
-3. Third-party notices and attribution requirements are satisfied.
-4. The chosen license matches the intended source-code and asset licensing model.
+## Remaining work
 
-Until this review is complete, the project remains unlicensed. This status note is not a license grant.
+- Record provenance and redistribution permission for repository screenshots and sample assets.
+- Review dependency licenses and generate third-party notices for any binary package.
+- Complete the release checklist before publishing a binary release.
+
+This status records the maintainer's authorization for the source-code license; it is not a legal opinion about third-party materials.
