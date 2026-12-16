@@ -8,7 +8,7 @@ This checklist is for maintainers preparing a public source or binary release. C
 - [ ] Confirm the redistribution rights for every screenshot, icon, font, video, image sequence, and example project included in the repository or release.
 - [ ] Review the licenses and notice requirements of PySide6/Qt, OpenCV, NumPy, Pillow, PyInstaller, FFmpeg, and any other distributed component.
 - [x] Add the MIT License for original project source-code files only.
-- [ ] Add third-party notices for dependencies actually redistributed with the release.
+- [x] Add a versioned dependency-license inventory; full wheel notices and the final frozen-package inventory remain required before binary release.
 - [ ] Confirm that no private project snapshot, local media path, credential, or client asset is included.
 
 ## 2. Source and tests
@@ -27,7 +27,7 @@ This checklist is for maintainers preparing a public source or binary release. C
 - [ ] Verify the packaged EXE SHA-256 matches the validation receipt.
 - [ ] Launch the packaged EXE and open the included sequence example.
 - [ ] Check that no user project, source media, cache, export, or settings directory is overwritten.
-- [ ] Inspect the package contents and include only assets with confirmed redistribution rights.
+- [ ] Inspect the package contents, include required third-party license texts/notices, and include only assets with confirmed redistribution rights.
 
 ## 4. GitHub Release
 
