@@ -130,4 +130,4 @@ The publish script updates the local `dist` application after verifying the buil
 
 ## License
 
-A project license has not yet been added. Until a `LICENSE` file is present, do not assume that the source code, screenshots, or example assets may be reused or redistributed. Third-party dependency terms remain applicable independently of the project's own license.
+Original AI Video to Sprite source-code files are released under the [MIT License](LICENSE). The MIT grant is limited to original source-code files authored for this project. Documentation, screenshots, artwork, fonts, videos, sample image sequences, example project/media files, and other non-code assets are **not** covered unless a separate license or permission notice explicitly says otherwise. Third-party dependencies and bundled components remain subject to their own licenses. See [Asset Licensing and Provenance](ASSET_LICENSES.md) before reusing or redistributing non-code materials.
