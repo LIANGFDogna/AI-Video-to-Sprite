@@ -10,6 +10,7 @@ This checklist is for maintainers preparing a public source or binary release. C
 - [x] Add the MIT License for original project source-code files only.
 - [x] Add a versioned dependency-license inventory; full wheel notices and the final frozen-package inventory remain required before binary release.
 - [ ] Confirm that no private project snapshot, local media path, credential, or client asset is included.
+- [ ] Redact local absolute paths visible in `docs/folder-picker.png`, `docs/new-project.png`, and `docs/sequence-import.png` before packaging or reusing them as release screenshots.
 
 ## 2. Source and tests
 
