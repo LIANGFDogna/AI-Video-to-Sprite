@@ -450,6 +450,8 @@ def test_frame_context_menu_set_reference(qt, tmp_path):
     try:
         timeline = w.editor.timeline
         seen = []
+        # The production slot opens a modal QMenu; isolate the signal in this test.
+        timeline.frame_menu_requested.disconnect()
         timeline.frame_menu_requested.connect(lambda index, position: seen.append(index))
         first = timeline.edit.frames()[0]
         point = QPoint(round(timeline.label_width + (first.start + first.duration / 2) * timeline.pixels_per_second),
