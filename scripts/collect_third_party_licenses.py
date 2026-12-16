@@ -40,11 +40,15 @@ def collect(destination: Path) -> int:
     for dist in distributions:
         name = dist.metadata.get("Name") or "unknown-package"
         version = dist.version or "unknown"
-        expression = (
-            dist.metadata.get("License-Expression")
-            or dist.metadata.get("License")
-            or "Not declared in wheel metadata"
-        )
+        expression = dist.metadata.get("License-Expression")
+        if not expression:
+            expression = dist.metadata.get("License") or "Not declared in wheel metadata"
+            # Some wheels embed the complete license text in the License metadata field.
+            # Keep the inventory compact; the full license text is copied separately below.
+            expression = " ".join(expression.split())
+            if len(expression) > 160:
+                expression = expression[:157] + "..."
+        expression = expression.replace("|", "\\|")
         package_dir = license_root / f"{safe_name(name)}-{safe_name(version)}"
         copied: list[str] = []
 
@@ -68,7 +72,7 @@ def collect(destination: Path) -> int:
             copied.append(target.relative_to(destination).as_posix())
             total_files += 1
 
-        rows.append((name, version, expression.replace("|", "\\|"), copied))
+        rows.append((name, version, expression, copied))
 
     lines = [
         "# Third-party license file inventory",
