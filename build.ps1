@@ -29,7 +29,7 @@ try {
     $env:PATH = $spriteOriginalPath
     $env:PYINSTALLER_CONFIG_DIR = $spriteOriginalConfig
 }
-Copy-Item -LiteralPath 'README.md','ARCHITECTURE.md','TASKS.md','VALIDATION.md','UI_AUDIT.md' -Destination $spriteReleaseDirectory
+Copy-Item -LiteralPath 'README.md','README.zh-CN.md','ARCHITECTURE.md','TASKS.md','VALIDATION.md','UI_AUDIT.md','LICENSE','ASSET_LICENSES.md','THIRD_PARTY_NOTICES.md' -Destination $spriteReleaseDirectory
 if (Test-Path -LiteralPath 'examples\demo.aivsprite') {
     New-Item -ItemType Directory -Path $spriteExamples -Force | Out-Null
     Copy-Item -LiteralPath 'examples\demo.aivsprite' -Destination $spriteExamples
