@@ -32,19 +32,30 @@ try {
 Copy-Item -LiteralPath 'README.md','ARCHITECTURE.md','TASKS.md','VALIDATION.md','UI_AUDIT.md' -Destination $spriteReleaseDirectory
 if (Test-Path -LiteralPath 'examples\demo.aivsprite') {
     New-Item -ItemType Directory -Path $spriteExamples -Force | Out-Null
-    Copy-Item -LiteralPath 'examples\demo.aivsprite','examples\demo_green_screen.mp4' -Destination $spriteExamples
-    if (Test-Path -LiteralPath 'examples\normalized_512.aivsprite') {
-        Copy-Item -LiteralPath 'examples\normalized_512.aivsprite','examples\normalized_512.mp4' -Destination $spriteExamples
+    Copy-Item -LiteralPath 'examples\demo.aivsprite' -Destination $spriteExamples
+    if (Test-Path -LiteralPath 'examples\demo_green_screen.mp4') {
+        Copy-Item -LiteralPath 'examples\demo_green_screen.mp4' -Destination $spriteExamples
     }
-    if (Test-Path -LiteralPath 'examples\character_profile.aivsprite') {
+    if ((Test-Path -LiteralPath 'examples\normalized_512.aivsprite') -and (Test-Path -LiteralPath 'examples\normalized_512.mp4')) {
+        Copy-Item -LiteralPath 'examples\normalized_512.aivsprite' -Destination $spriteExamples
+        if (Test-Path -LiteralPath 'examples\normalized_512.mp4') {
+            Copy-Item -LiteralPath 'examples\normalized_512.mp4' -Destination $spriteExamples
+        }
+    }
+    if ((Test-Path -LiteralPath 'examples\character_profile.aivsprite') -and (Test-Path -LiteralPath 'examples\normalized_512.mp4')) {
         Copy-Item -LiteralPath 'examples\character_profile.aivsprite' -Destination $spriteExamples
     }
-    if (Test-Path -LiteralPath 'examples\sequence_idle.aivsprite') {
+    if ((Test-Path -LiteralPath 'examples\sequence_idle.aivsprite') -and (Test-Path -LiteralPath 'examples\sequence_idle')) {
         Copy-Item -LiteralPath 'examples\sequence_idle.aivsprite' -Destination $spriteExamples
-        Copy-Item -LiteralPath 'examples\sequence_idle' -Destination $spriteExamples -Recurse
+        if (Test-Path -LiteralPath 'examples\sequence_idle') {
+            Copy-Item -LiteralPath 'examples\sequence_idle' -Destination $spriteExamples -Recurse
+        }
     }
-    if (Test-Path -LiteralPath 'examples\keyed_passthrough_56.aivsprite') {
-        Copy-Item -LiteralPath 'examples\keyed_passthrough_56.aivsprite','examples\keyed_passthrough_56.mp4' -Destination $spriteExamples
+    if ((Test-Path -LiteralPath 'examples\keyed_passthrough_56.aivsprite') -and (Test-Path -LiteralPath 'examples\keyed_passthrough_56.mp4')) {
+        Copy-Item -LiteralPath 'examples\keyed_passthrough_56.aivsprite' -Destination $spriteExamples
+        if (Test-Path -LiteralPath 'examples\keyed_passthrough_56.mp4') {
+            Copy-Item -LiteralPath 'examples\keyed_passthrough_56.mp4' -Destination $spriteExamples
+        }
     }
 }
 $spriteSmoke = Start-Process -FilePath $spriteExecutable -ArgumentList '--smoke-test' -WindowStyle Hidden -PassThru
