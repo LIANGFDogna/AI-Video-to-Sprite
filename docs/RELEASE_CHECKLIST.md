@@ -4,10 +4,10 @@ This checklist is for maintainers preparing a public source or binary release. C
 
 ## 1. Ownership and licensing
 
-- [ ] Confirm the maintainer has the right to license all original source code.
+- [x] Maintainer confirmed authority to license the original project source code.
 - [ ] Confirm the redistribution rights for every screenshot, icon, font, video, image sequence, and example project included in the repository or release.
 - [ ] Review the licenses and notice requirements of PySide6/Qt, OpenCV, NumPy, Pillow, PyInstaller, FFmpeg, and any other distributed component.
-- [ ] Add the selected project license only after the rights review is complete.
+- [x] Add the MIT License for original project source-code files only.
 - [ ] Add third-party notices for dependencies actually redistributed with the release.
 - [ ] Confirm that no private project snapshot, local media path, credential, or client asset is included.
 
@@ -39,7 +39,7 @@ This checklist is for maintainers preparing a public source or binary release. C
 
 ## Current known release blockers
 
-- The repository does not yet contain a project `LICENSE`.
-- The provenance and redistribution rights of all screenshots and example assets have not been confirmed.
+- The original source-code MIT license is in place; non-code asset provenance and redistribution rights remain under review.
+- The provenance and redistribution rights of screenshots, example projects, and sample media have not yet been fully confirmed.
 - Several historical `.aivsprite` files reference MP4 source files that are intentionally absent from the repository.
 - No formal GitHub Release has been published.
